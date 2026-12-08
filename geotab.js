@@ -107,7 +107,14 @@ function renderTopSites(topSites) {
   }
 }
 
+// Kirjanmerkki- ja topSites-rajapinnat ovat käytössä vain laajennuksena ajettaessa
+function hasExtensionApi(name) {
+  return typeof chrome !== 'undefined' && !!chrome[name];
+}
+
 function renderLinksFromBookmarks() {
+  if (!hasExtensionApi('bookmarks')) return;
+
   const bookmarkFolderId = ObjectStore.get('bookmarkFolderId');
 
   if (bookmarkFolderId) {
@@ -144,7 +151,7 @@ function renderFooterLinks() {
   removeAllChildren(document.getElementById('footer'));
   renderLinksFromBookmarks();
 
-  if (chrome.topSites) {
+  if (hasExtensionApi('topSites')) {
     chrome.topSites.get(renderTopSites);
   }
 }
@@ -205,11 +212,18 @@ function saveSettings() {
 }
 
 window.onload = function() {
-  setTimeout(renderFooterLinks, 10);
+  // Painikkeiden kuuntelijat ensin, jotta ne toimivat vaikka linkkien haku epäonnistuisi
+  document.getElementById('logcache').addEventListener('click', logGeocache);
+
+  document.getElementById('wiktionaryinput').addEventListener('keydown', (event) => {
+    if (event.key == 'Enter') {
+      openWiktionary();
+    }
+  });
 
   const toggleSettingsBtn = document.getElementById('toggleSettings');
   if (toggleSettingsBtn) {
-      toggleSettingsBtn.addEventListener('click', toggleSettings);
+    toggleSettingsBtn.addEventListener('click', toggleSettings);
   }
 
   $('numOfTopSitesToShow').addEventListener('change', function() {
@@ -218,15 +232,14 @@ window.onload = function() {
 
   document.getElementById('numOfTopSitesToShow').value = Config.numOfTopSites;
 
-  verifyThatBookmarksFolderExists();
-
-  document.getElementById('logcache').addEventListener('click', logGeocache);
-
-  document.getElementById('wiktionaryinput').addEventListener('keydown', (event) => {
-    if (event.key == 'Enter') {
-      openWiktionary();
+  // renderLinksFromBookmarks luo kirjanmerkkikansion tarvittaessa
+  setTimeout(function() {
+    try {
+      renderFooterLinks();
+    } catch (e) {
+      console.error('Linkkien haku epäonnistui', e);
     }
-  });
+  }, 10);
 };
 
 function logGeocache() {
