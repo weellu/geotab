@@ -319,13 +319,16 @@ td {
   background-color: #ffffff;
   border-color: #888888;
 }
-.mysteerikurssi {
+.mysteerikurssi,
+.cachesleuth {
   width: 150px;
 }
 .waymarking a:hover,
 .wherigo a:hover,
 .kivenalla a:hover,
-.mysteerikurssi a:hover {
+.mysteerikurssi a:hover,
+.gcwizard a:hover,
+.cachesleuth a:hover {
   text-decoration: underline;
   cursor: pointer;
 }
