@@ -1,6 +1,6 @@
 {
   "name": "Geocaching new tab page (Finnish)",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "manifest_version": 3,
   "description": "Firefox-laajennos suomalaisille kätköilijöille. Linkkaa Firefoxin uudelle välilehdelle olennaiset kätköilysivustot ja hakukentät.",
   "homepage_url": "https://www.6123tampere.com",
