@@ -12,3 +12,10 @@ Chrome extension to show Geocaching related links meaningful for Finnish geocach
 - Project-gc logo is used with kind permission of the copyright holders.
 - Cachetur logo is used with kind permission of the copyright holders.
 - Geocachingtoolbox logo used with kind permission of the copyright holders.
+
+## Build (Chrome & Firefox)
+
+Run `./build.sh`. It creates `dist/geotab-chrome.zip` and `dist/geotab-firefox.zip`.
+Chrome uses `manifest.json`, Firefox uses `manifest.firefox.json` (copied as `manifest.json` into the Firefox package).
+
+Test in Firefox: open `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → select `dist/firefox/manifest.json`.

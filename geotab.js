@@ -77,7 +77,7 @@ function trimString(str, maxLength) {
 
 function createElLink(id, url, text, title) {
   var img = document.createElement('img');
-  img.src = 'http://www.google.com/s2/favicons?domain=' + url;
+  img.src = 'https://www.google.com/s2/favicons?domain=' + url;
 
   var textNode = document.createTextNode(trimString(text, 20));
 
