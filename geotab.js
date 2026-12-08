@@ -231,8 +231,8 @@ window.onload = function() {
 
 function logGeocache() {
   window.open(
-    'https://www.geocaching.com/seek/log.aspx?wp=' +
-      document.getElementById('geocaching').value,
+    'https://www.geocaching.com/live/geocache/' +
+      encodeURIComponent(document.getElementById('geocaching').value.trim()) + '/log',
     '_blank'
   );
 }
