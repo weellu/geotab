@@ -1,0 +1,31 @@
+{
+  "name": "Geocaching new tab page (Finnish)",
+  "version": "0.3.0",
+  "manifest_version": 3,
+  "description": "Opera-laajennos suomalaisille kätköilijöille. Työkalupalkin painike avaa sivun, jolla on olennaiset kätköilysivustot ja hakukentät.",
+  "homepage_url": "https://www.6123tampere.com",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Avaa Geotab",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "19": "icons/icon19.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "opera-background.js"
+  },
+  "permissions": [
+    "topSites",
+    "bookmarks"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

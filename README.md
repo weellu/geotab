@@ -15,7 +15,11 @@ Chrome extension to show Geocaching related links meaningful for Finnish geocach
 
 ## Build (Chrome & Firefox)
 
-Run `./build.sh`. It creates `dist/geotab-chrome.zip` and `dist/geotab-firefox.zip`.
-Chrome uses `manifest.json`, Firefox uses `manifest.firefox.json` (copied as `manifest.json` into the Firefox package).
+Run `./build.sh`. It creates `dist/geotab-chrome.zip`, `dist/geotab-firefox.zip` and `dist/geotab-opera.zip`.
+Chrome uses `manifest.json`, Firefox uses `manifest.firefox.json` and Opera uses `manifest.opera.json` (each copied as `manifest.json` into its package).
+
+Opera does not allow extensions to replace the new tab page (Speed Dial), so the Opera version opens Geotab from a toolbar button instead (`opera-background.js`).
+
+Test in Opera: open `opera://extensions` → enable Developer mode → "Load unpacked" → select `dist/opera`.
 
 Test in Firefox: open `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → select `dist/firefox/manifest.json`.
