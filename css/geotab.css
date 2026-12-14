@@ -221,7 +221,11 @@ td {
 }
 
 .quarter {
-  width: 135px;
+  /* Leveys tekstin mukaan, jotta nimi ei rivity eri fonttiasetuksilla */
+  width: auto;
+  min-width: 135px;
+  padding-right: 10px;
+  white-space: nowrap;
   height: 69px;
   line-height: 35px; /* 70px / 2 = half - to make text vertically center */
 }
@@ -318,10 +322,6 @@ td {
 .cachesleuth {
   background-color: #ffffff;
   border-color: #888888;
-}
-.mysteerikurssi,
-.cachesleuth {
-  width: 150px;
 }
 .waymarking a:hover,
 .wherigo a:hover,
